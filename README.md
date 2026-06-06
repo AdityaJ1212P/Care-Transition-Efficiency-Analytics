@@ -6,7 +6,7 @@ This project analyzes the Unaccompanied Children (UAC) care pipeline and evaluat
 
 The analysis focuses on operational efficiency, placement outcomes, bottleneck detection, and backlog monitoring. The project transforms raw operational data into actionable insights that can support case management improvements and policy-level decision-making.
 
----
+
 
 ## Problem Statement
 
@@ -23,7 +23,6 @@ Key questions addressed:
 * Where do care backlogs accumulate?
 * Are placement outcomes improving over time?
 
----
 
 ## Project Objectives
 
@@ -39,7 +38,6 @@ Key questions addressed:
 * Improve case management workflows
 * Inform policy-level reforms
 
----
 
 ## Dataset Features
 
@@ -52,7 +50,7 @@ Key questions addressed:
 | Children in HHS Care                           | Active HHS care load    |
 | Children discharged from HHS Care              | Sponsor placements      |
 
----
+
 
 ## Key Performance Indicators (KPIs)
 
@@ -80,7 +78,6 @@ Measures accumulation of unresolved cases.
 
 Backlog Growth = Apprehensions − Discharges
 
----
 
 ## Technology Stack
 
@@ -92,7 +89,7 @@ Backlog Growth = Apprehensions − Discharges
 * Plotly
 * Streamlit
 
----
+
 
 ## Dashboard Features
 
@@ -106,7 +103,7 @@ Backlog Growth = Apprehensions − Discharges
 * Dataset Download Capability
 * Executive Insights Panel
 
----
+
 
 ## Key Findings
 
@@ -125,7 +122,7 @@ Backlog Growth = Apprehensions − Discharges
 * Average discharges exceed average apprehensions, indicating positive throughput.
 * Bottleneck periods can be identified through efficiency monitoring.
 
----
+
 
 ## Recommendations
 
@@ -135,7 +132,7 @@ Backlog Growth = Apprehensions − Discharges
 * Track throughput and backlog growth continuously.
 * Establish operational performance benchmarks.
 
----
+
 
 ## Project Structure
 
@@ -151,7 +148,6 @@ Care_Transition_Efficiency_Project/
 
 └── HHS_Unaccompanied_Alien_Children_Program.csv
 
----
 
 ## Installation
 
@@ -159,13 +155,11 @@ Install required libraries:
 
 pip install -r requirements.txt
 
----
 
 ## Run the Dashboard
 
 streamlit run dashboard.py
 
----
 
 ## Expected Outcomes
 
@@ -174,7 +168,7 @@ streamlit run dashboard.py
 * Better support for sponsor placement decisions
 * Data-driven policy recommendations
 
----
+#Deployed Project Link: https://care-transition-efficiency-analytics.streamlit.app/
 
 ## Author
 
