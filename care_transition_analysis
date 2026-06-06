@@ -1,0 +1,248 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import os
+
+# =====================================
+# CREATE OUTPUT FOLDER
+# =====================================
+
+if not os.path.exists("outputs"):
+    os.makedirs("outputs")
+
+# =====================================
+# LOAD DATASET
+# =====================================
+
+df = pd.read_csv("HHS_Unaccompanied_Alien_Children_Program.csv")
+
+# Remove empty rows
+df = df.dropna(how="all")
+
+# Convert Date
+df["Date"] = pd.to_datetime(df["Date"])
+
+# Fix HHS Care column
+df["Children in HHS Care"] = (
+    df["Children in HHS Care"]
+    .astype(str)
+    .str.replace(",", "", regex=False)
+)
+
+df["Children in HHS Care"] = pd.to_numeric(
+    df["Children in HHS Care"],
+    errors="coerce"
+)
+
+# =====================================
+# KPI CALCULATIONS
+# =====================================
+
+df["Transfer_Efficiency"] = (
+    df["Children transferred out of CBP custody"]
+    / df["Children in CBP custody"]
+)
+
+df["Discharge_Effectiveness"] = (
+    df["Children discharged from HHS Care"]
+    / df["Children in HHS Care"]
+)
+
+df["Pipeline_Throughput"] = (
+    df["Children discharged from HHS Care"]
+    / df["Children apprehended and placed in CBP custody*"]
+)
+
+df["Backlog_Growth"] = (
+    df["Children apprehended and placed in CBP custody*"]
+    - df["Children discharged from HHS Care"]
+)
+
+# =====================================
+# SAVE CLEAN DATASET
+# =====================================
+
+df.to_csv("outputs/clean_uac_dataset.csv", index=False)
+
+# =====================================
+# CHART 1
+# DAILY APPREHENSIONS
+# =====================================
+
+plt.figure(figsize=(14,6))
+plt.plot(
+    df["Date"],
+    df["Children apprehended and placed in CBP custody*"]
+)
+plt.title("Daily Apprehensions Trend")
+plt.xlabel("Date")
+plt.ylabel("Children")
+plt.grid(True)
+plt.savefig("outputs/01_Daily_Apprehensions.png")
+plt.close()
+
+# =====================================
+# CHART 2
+# CBP CUSTODY
+# =====================================
+
+plt.figure(figsize=(14,6))
+plt.plot(
+    df["Date"],
+    df["Children in CBP custody"]
+)
+plt.title("Children in CBP Custody")
+plt.xlabel("Date")
+plt.ylabel("Children")
+plt.grid(True)
+plt.savefig("outputs/02_CBP_Custody.png")
+plt.close()
+
+# =====================================
+# CHART 3
+# TRANSFERS
+# =====================================
+
+plt.figure(figsize=(14,6))
+plt.plot(
+    df["Date"],
+    df["Children transferred out of CBP custody"]
+)
+plt.title("Transfers from CBP to HHS")
+plt.xlabel("Date")
+plt.ylabel("Children")
+plt.grid(True)
+plt.savefig("outputs/03_Transfers.png")
+plt.close()
+
+# =====================================
+# CHART 4
+# HHS CARE
+# =====================================
+
+plt.figure(figsize=(14,6))
+plt.plot(
+    df["Date"],
+    df["Children in HHS Care"]
+)
+plt.title("Children in HHS Care")
+plt.xlabel("Date")
+plt.ylabel("Children")
+plt.grid(True)
+plt.savefig("outputs/04_HHS_Care.png")
+plt.close()
+
+# =====================================
+# CHART 5
+# DISCHARGES
+# =====================================
+
+plt.figure(figsize=(14,6))
+plt.plot(
+    df["Date"],
+    df["Children discharged from HHS Care"]
+)
+plt.title("Children Discharged from HHS Care")
+plt.xlabel("Date")
+plt.ylabel("Children")
+plt.grid(True)
+plt.savefig("outputs/05_Discharges.png")
+plt.close()
+
+# =====================================
+# CHART 6
+# TRANSFER EFFICIENCY
+# =====================================
+
+plt.figure(figsize=(14,6))
+plt.plot(
+    df["Date"],
+    df["Transfer_Efficiency"]
+)
+plt.title("Transfer Efficiency Ratio")
+plt.xlabel("Date")
+plt.ylabel("Ratio")
+plt.grid(True)
+plt.savefig("outputs/06_Transfer_Efficiency.png")
+plt.close()
+
+# =====================================
+# CHART 7
+# DISCHARGE EFFECTIVENESS
+# =====================================
+
+plt.figure(figsize=(14,6))
+plt.plot(
+    df["Date"],
+    df["Discharge_Effectiveness"]
+)
+plt.title("Discharge Effectiveness")
+plt.xlabel("Date")
+plt.ylabel("Ratio")
+plt.grid(True)
+plt.savefig("outputs/07_Discharge_Effectiveness.png")
+plt.close()
+
+# =====================================
+# CHART 8
+# BACKLOG GROWTH
+# =====================================
+
+plt.figure(figsize=(14,6))
+plt.plot(
+    df["Date"],
+    df["Backlog_Growth"]
+)
+plt.title("Backlog Growth")
+plt.xlabel("Date")
+plt.ylabel("Children")
+plt.grid(True)
+plt.savefig("outputs/08_Backlog_Growth.png")
+plt.close()
+
+# =====================================
+# CORRELATION HEATMAP
+# =====================================
+
+plt.figure(figsize=(12,8))
+
+sns.heatmap(
+    df.select_dtypes(include=np.number).corr(),
+    annot=True,
+    cmap="coolwarm"
+)
+
+plt.title("Correlation Matrix")
+plt.savefig("outputs/09_Correlation_Heatmap.png")
+plt.close()
+
+# =====================================
+# PROJECT SUMMARY
+# =====================================
+
+print("\n========== PROJECT SUMMARY ==========\n")
+
+print("Average Apprehensions:",
+      round(df["Children apprehended and placed in CBP custody*"].mean(), 2))
+
+print("Average CBP Custody:",
+      round(df["Children in CBP custody"].mean(), 2))
+
+print("Average Transfers:",
+      round(df["Children transferred out of CBP custody"].mean(), 2))
+
+print("Average HHS Care:",
+      round(df["Children in HHS Care"].mean(), 2))
+
+print("Average Discharges:",
+      round(df["Children discharged from HHS Care"].mean(), 2))
+
+print("Average Transfer Efficiency:",
+      round(df["Transfer_Efficiency"].mean(), 2))
+
+print("Average Discharge Effectiveness:",
+      round(df["Discharge_Effectiveness"].mean(), 4))
+
+print("\nFiles saved successfully inside OUTPUTS folder.")
+print("Analysis Completed Successfully.")
