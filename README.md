@@ -168,9 +168,9 @@ streamlit run dashboard.py
 * Better support for sponsor placement decisions
 * Data-driven policy recommendations
 
-##Deployed Project Link: https://care-transition-efficiency-analytics.streamlit.app/
+## Deployed Project Link: https://care-transition-efficiency-analytics.streamlit.app/
 
-##Reasearch Paper Link: https://docs.google.com/document/d/1kRpF129CvafDi5RRhXQDe5Eyubj4nPMtUSZwghiZRkE/edit?usp=sharing
+## Reasearch Paper Link: https://docs.google.com/document/d/1kRpF129CvafDi5RRhXQDe5Eyubj4nPMtUSZwghiZRkE/edit?usp=sharing
 
 ## Author
 
