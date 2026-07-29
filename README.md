@@ -169,7 +169,9 @@ streamlit run dashboard.py
 * Data-driven policy recommendations
 
 ##Deployed Project Link: https://care-transition-efficiency-analytics.streamlit.app/
+
 ##Reasearch Paper Link: https://docs.google.com/document/d/1kRpF129CvafDi5RRhXQDe5Eyubj4nPMtUSZwghiZRkE/edit?usp=sharing
+
 ## Author
 
 Aditya Jariwala
